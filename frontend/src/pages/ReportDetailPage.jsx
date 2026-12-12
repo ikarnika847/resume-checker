@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   CalendarDays,
   CheckCircle2,
+  Compass,
   Download,
   FileCode2,
   Loader2,
@@ -15,11 +16,13 @@ import { Navbar } from '../components/Navbar.jsx';
 import { QuestionPracticeCard } from '../components/QuestionPracticeCard.jsx';
 import { ResumeStudioTab } from '../components/ResumeStudioTab.jsx';
 import { ScoreRing } from '../components/ScoreRing.jsx';
+import { TopicGuidelinesTab } from '../components/TopicGuidelinesTab.jsx';
 import { analysisService } from '../services/analysis.service.js';
 import { getApiErrorMessage } from '../services/api.js';
 
 const TABS = [
   { id: 'overview', label: 'Overview & Skill Gaps', icon: Target },
+  { id: 'blueprint', label: 'Topic Probability & Depth', icon: Compass },
   { id: 'questions', label: 'Interview Q&A + Mock Practice', icon: MessageSquareCode },
   { id: 'roadmap', label: '5-Day Prep Roadmap', icon: CalendarDays },
   { id: 'resume', label: 'ATS Resume Studio', icon: FileCode2 },
@@ -76,6 +79,10 @@ export function ReportDetailPage() {
 
   const handleDraftUpdated = (tailoredResumeData) => {
     setReport((prev) => (prev ? { ...prev, tailoredResumeData } : prev));
+  };
+
+  const handleGuidelinesUpdated = (interviewTopicGuidelines) => {
+    setReport((prev) => (prev ? { ...prev, interviewTopicGuidelines } : prev));
   };
 
   if (loading) {
@@ -271,7 +278,12 @@ export function ReportDetailPage() {
           </div>
         )}
 
-        {/* Tab 2: Interview Q&A + Mock Practice */}
+        {/* Tab 2: Topic Probability & Depth */}
+        {activeTab === 'blueprint' && (
+          <TopicGuidelinesTab report={report} onGuidelinesUpdated={handleGuidelinesUpdated} />
+        )}
+
+        {/* Tab 3: Interview Q&A + Mock Practice */}
         {activeTab === 'questions' && (
           <div className="two-col" style={{ alignItems: 'start' }}>
             <div>

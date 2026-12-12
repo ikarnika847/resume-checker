@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';
 import { createApp } from '../src/app.js';
-import { extractJsonPayload } from '../src/services/ai.service.js';
+import { analysisOutputSchema, extractJsonPayload } from '../src/services/ai.service.js';
 import { buildAtsResumeHtml } from '../src/services/pdf.service.js';
 import { extractResumeText, normalizeResumeText } from '../src/services/resumeParser.service.js';
 import {
@@ -88,6 +88,39 @@ test('Zod validators enforce auth and analysis contracts', () => {
     userAnswer: 'too short',
   });
   assert.equal(badMock.success, false);
+
+  const validAnalysis = analysisOutputSchema.safeParse({
+    matchScore: 82,
+    atsBreakdown: {
+      skillsScore: 85,
+      keywordsScore: 80,
+      experienceScore: 80,
+      formattingScore: 83,
+    },
+    executiveSummary: 'Strong MERN backend fit with minor React state management gaps.',
+    matchedSkills: ['Node.js', 'MongoDB'],
+    missingKeywords: ['Zod'],
+    skillGaps: [],
+    strengths: ['REST APIs'],
+    technicalQuestions: [
+      { question: 'How does JWT work?', intention: 'Auth depth', answerKeyPoints: ['Stateless'] },
+    ],
+    behavioralQuestions: [
+      { question: 'Describe a bug fix.', intention: 'Ownership', answerKeyPoints: ['Root cause'] },
+    ],
+    preparationPlan: [{ day: 1, focus: 'Node.js', tasks: ['Review Express error middleware'] }],
+    interviewTopicGuidelines: [
+      {
+        topic: 'Node.js & Express APIs',
+        probability: 'high',
+        depthLevel: 'deep-dive',
+        questionSharePercent: 35,
+        reason: 'Present heavily in both your resume and the JD.',
+        focusSubtopics: ['Middleware', 'JWT Blacklisting'],
+      },
+    ],
+  });
+  assert.equal(validAnalysis.success, true);
 });
 
 test('Express HTTP routes handle health, auth guard, and 404s', async () => {
@@ -104,6 +137,11 @@ test('Express HTTP routes handle health, auth guard, and 404s', async () => {
 
     const genRes = await fetch(`${baseUrl}/api/analysis/generate`, { method: 'POST' });
     assert.equal(genRes.status, 401);
+
+    const guideRes = await fetch(`${baseUrl}/api/analysis/123/topic-guidelines`, {
+      method: 'POST',
+    });
+    assert.equal(guideRes.status, 401);
 
     const notFoundRes = await fetch(`${baseUrl}/api/unknown-route`);
     assert.equal(notFoundRes.status, 404);

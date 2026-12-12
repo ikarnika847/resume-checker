@@ -3,6 +3,7 @@ import {
   evaluateMockAnswer,
   generateResumeAnalysis,
   generateTailoredResumeData,
+  generateTopicGuidelines,
 } from '../services/ai.service.js';
 import { generateResumePdfBuffer } from '../services/pdf.service.js';
 import { extractResumeText } from '../services/resumeParser.service.js';
@@ -158,6 +159,32 @@ export async function submitMockAnswer(req, res, next) {
         question: questionDoc,
         category,
       },
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function generateReportTopicGuidelines(req, res, next) {
+  try {
+    const report = await findOwnedReport(req.params.id, req.user._id);
+    const forceRegenerate = req.query.regenerate === 'true';
+
+    if (!report.interviewTopicGuidelines?.length || forceRegenerate) {
+      const guidelines = await generateTopicGuidelines({
+        resumeText: report.resumeText,
+        jobDescription: report.jobDescription,
+        jobTitle: report.jobTitle,
+        matchedSkills: report.matchedSkills,
+        missingKeywords: report.missingKeywords,
+      });
+      report.interviewTopicGuidelines = guidelines;
+      await report.save();
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: { interviewTopicGuidelines: report.interviewTopicGuidelines },
     });
   } catch (err) {
     return next(err);

@@ -3,7 +3,20 @@ import { z } from 'zod';
 import { env } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
 
-const analysisOutputSchema = z.object({
+const topicGuidelineItemSchema = z.object({
+  topic: z.string(),
+  probability: z.enum(['high', 'medium', 'low']),
+  depthLevel: z.enum(['deep-dive', 'practical', 'high-level']),
+  questionSharePercent: z.number().min(0).max(100),
+  reason: z.string(),
+  focusSubtopics: z.array(z.string()).default([]),
+});
+
+const topicGuidelinesOutputSchema = z.object({
+  interviewTopicGuidelines: z.array(topicGuidelineItemSchema).min(1),
+});
+
+export const analysisOutputSchema = z.object({
   matchScore: z.number().min(0).max(100),
   atsBreakdown: z.object({
     skillsScore: z.number().min(0).max(100),
@@ -51,6 +64,7 @@ const analysisOutputSchema = z.object({
       })
     )
     .min(1),
+  interviewTopicGuidelines: z.array(topicGuidelineItemSchema).min(1),
 });
 
 const mockEvalSchema = z.object({
@@ -243,11 +257,26 @@ Return ONLY a valid JSON object matching this exact structure (all numbers betwe
       "focus": "Theme for Day 1",
       "tasks": ["Specific task 1", "Specific task 2"]
     }
+  ],
+  "interviewTopicGuidelines": [
+    {
+      "topic": "Topic or skill area (e.g., Node.js & REST APIs, React State Management, Docker)",
+      "probability": "high" | "medium" | "low",
+      "depthLevel": "deep-dive" | "practical" | "high-level",
+      "questionSharePercent": number,
+      "reason": "Why this topic has this probability and depth based on both the resume and JD",
+      "focusSubtopics": ["subtopic 1", "subtopic 2", "subtopic 3"]
+    }
   ]
 }
 
 Constraints:
 - Provide 5 to 6 technicalQuestions, 3 to 4 behavioralQuestions, and a 5-day preparationPlan (day 1 through 5).
+- Provide 5 to 7 interviewTopicGuidelines ordered from highest to lowest probability:
+  - Use "deep-dive" when a skill appears strongly in BOTH the resume and JD (interviewers grill internals, edge cases, and real project trade-offs).
+  - Use "practical" for core coding/implementation topics.
+  - Use "high-level" when a skill is in the JD (or nice-to-have) but light/missing in the resume (interviewers mostly check conceptual familiarity rather than deep syntax).
+  - questionSharePercent values across topics should roughly total ~100.
 - Provide 3 to 6 skillGaps ordered by severity.
 - Do not invent candidate experience that is not in the resume.
 `;
@@ -341,4 +370,52 @@ Return ONLY valid JSON matching:
 `;
 
   return generateValidatedJson({ prompt, schema: tailoredResumeSchema });
+}
+
+export async function generateTopicGuidelines({
+  resumeText,
+  jobDescription,
+  jobTitle,
+  matchedSkills,
+  missingKeywords,
+}) {
+  const prompt = `
+You are a senior technical interviewer designing an interview question blueprint for a candidate applying for: ${jobTitle}.
+Compare the candidate's resume against the job description and determine:
+1. Which topics have HIGH, MEDIUM, or LOW probability of appearing in the interview.
+2. What question DEPTH the interviewer will probe for each topic:
+   - "deep-dive": Skill appears strongly in BOTH the resume and JD -> expect tough follow-ups, internals, edge cases, and project architecture questions.
+   - "practical": Core hands-on coding or implementation familiarity.
+   - "high-level": Skill is in the JD or nice-to-have, but light or missing on the resume -> expect conceptual overview / architectural familiarity questions rather than deep syntax.
+
+Matched Skills: ${(matchedSkills || []).join(', ') || 'N/A'}
+Missing / Light Keywords: ${(missingKeywords || []).join(', ') || 'N/A'}
+
+--- JOB DESCRIPTION ---
+${jobDescription}
+
+--- CANDIDATE RESUME ---
+${resumeText}
+
+Return ONLY valid JSON matching:
+{
+  "interviewTopicGuidelines": [
+    {
+      "topic": "Topic name",
+      "probability": "high" | "medium" | "low",
+      "depthLevel": "deep-dive" | "practical" | "high-level",
+      "questionSharePercent": number (0 to 100),
+      "reason": "1-2 sentence rationale referencing both the resume and JD",
+      "focusSubtopics": ["subtopic 1", "subtopic 2", "subtopic 3"]
+    }
+  ]
+}
+
+Constraints:
+- Provide 5 to 7 topics ordered from highest probability to lowest.
+- questionSharePercent across the list should roughly sum to ~100.
+`;
+
+  const result = await generateValidatedJson({ prompt, schema: topicGuidelinesOutputSchema });
+  return result.interviewTopicGuidelines;
 }

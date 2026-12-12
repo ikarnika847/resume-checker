@@ -29,6 +29,15 @@ export const analysisService = {
     return data.data;
   },
 
+  async generateTopicGuidelines(reportId, regenerate = false) {
+    const { data } = await api.post(
+      `/analysis/${reportId}/topic-guidelines`,
+      {},
+      { params: regenerate ? { regenerate: 'true' } : undefined }
+    );
+    return data.data.interviewTopicGuidelines;
+  },
+
   async generateTailoredDraft(reportId, regenerate = false) {
     const { data } = await api.post(
       `/analysis/${reportId}/resume-draft`,

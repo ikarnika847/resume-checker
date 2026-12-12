@@ -34,6 +34,22 @@ const prepDaySchema = new mongoose.Schema(
   { _id: false }
 );
 
+const topicGuidelineSchema = new mongoose.Schema(
+  {
+    topic: { type: String, required: true, trim: true },
+    probability: { type: String, enum: ['high', 'medium', 'low'], required: true },
+    depthLevel: {
+      type: String,
+      enum: ['deep-dive', 'practical', 'high-level'],
+      required: true,
+    },
+    questionSharePercent: { type: Number, min: 0, max: 100, default: 0 },
+    reason: { type: String, required: true, trim: true },
+    focusSubtopics: [{ type: String }],
+  },
+  { _id: false }
+);
+
 const tailoredResumeSchema = new mongoose.Schema(
   {
     fullName: { type: String, default: '' },
@@ -129,6 +145,7 @@ const analysisReportSchema = new mongoose.Schema(
     technicalQuestions: [interviewQuestionSchema],
     behavioralQuestions: [interviewQuestionSchema],
     preparationPlan: [prepDaySchema],
+    interviewTopicGuidelines: [topicGuidelineSchema],
     tailoredResumeData: {
       type: tailoredResumeSchema,
       default: null,

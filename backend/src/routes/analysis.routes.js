@@ -3,6 +3,7 @@ import {
   deleteReport,
   downloadResumePdf,
   generateReport,
+  generateReportTopicGuidelines,
   generateTailoredDraft,
   getReportById,
   listReports,
@@ -27,6 +28,7 @@ router.post('/generate', aiLimiter, uploadResume.single('resume'), generateRepor
 router.get('/:id', getReportById);
 router.delete('/:id', deleteReport);
 router.post('/:id/mock-answer', aiLimiter, validate(mockAnswerSchema), submitMockAnswer);
+router.post('/:id/topic-guidelines', aiLimiter, generateReportTopicGuidelines);
 router.post('/:id/resume-draft', aiLimiter, generateTailoredDraft);
 router.patch('/:id/resume-data', validate(updateResumeDataSchema), updateTailoredResumeData);
 router.post('/:id/resume-pdf', aiLimiter, downloadResumePdf);
