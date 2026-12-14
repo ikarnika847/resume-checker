@@ -7,7 +7,7 @@ import {
   Download,
   FileCode2,
   Loader2,
-  MessageSquareCode,
+  MessageSquare,
   Target,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -21,11 +21,11 @@ import { analysisService } from '../services/analysis.service.js';
 import { getApiErrorMessage } from '../services/api.js';
 
 const TABS = [
-  { id: 'overview', label: 'Overview & Skill Gaps', icon: Target },
-  { id: 'blueprint', label: 'Topic Probability & Depth', icon: Compass },
-  { id: 'questions', label: 'Interview Q&A + Mock Practice', icon: MessageSquareCode },
-  { id: 'roadmap', label: '5-Day Prep Roadmap', icon: CalendarDays },
-  { id: 'resume', label: 'ATS Resume Studio', icon: FileCode2 },
+  { id: 'overview', label: 'Match & Gaps', icon: Target },
+  { id: 'blueprint', label: "What They'll Ask", icon: Compass },
+  { id: 'questions', label: 'Practice Q&A', icon: MessageSquare },
+  { id: 'roadmap', label: '5-Day Study Plan', icon: CalendarDays },
+  { id: 'resume', label: 'Resume Builder', icon: FileCode2 },
 ];
 
 export function ReportDetailPage() {
@@ -90,8 +90,8 @@ export function ReportDetailPage() {
       <div>
         <Navbar />
         <main className="container page-main" style={{ textAlign: 'center', paddingTop: 80 }}>
-          <Loader2 size={28} className="spin" color="#10b981" />
-          <p style={{ color: '#94a3b8', marginTop: 10 }}>Loading analysis report...</p>
+          <Loader2 size={26} className="spin" color="#10b981" />
+          <p style={{ color: '#98a4b7', marginTop: 10 }}>Loading report...</p>
         </main>
       </div>
     );
@@ -102,7 +102,7 @@ export function ReportDetailPage() {
       <div>
         <Navbar />
         <main className="container page-main">
-          <div className="alert-error">{error || 'Report could not be loaded.'}</div>
+          <div className="alert-error">{error || 'Could not load this report.'}</div>
           <Link to="/" className="btn btn-secondary">
             <ArrowLeft size={15} /> Back to Dashboard
           </Link>
@@ -112,10 +112,10 @@ export function ReportDetailPage() {
   }
 
   const breakdownItems = [
-    { label: 'Skills Match', value: report.atsBreakdown?.skillsScore ?? 0 },
-    { label: 'Keyword Density', value: report.atsBreakdown?.keywordsScore ?? 0 },
-    { label: 'Experience Fit', value: report.atsBreakdown?.experienceScore ?? 0 },
-    { label: 'ATS Readiness', value: report.atsBreakdown?.formattingScore ?? 0 },
+    { label: 'Skills', value: report.atsBreakdown?.skillsScore ?? 0 },
+    { label: 'Keywords', value: report.atsBreakdown?.keywordsScore ?? 0 },
+    { label: 'Experience', value: report.atsBreakdown?.experienceScore ?? 0 },
+    { label: 'Formatting', value: report.atsBreakdown?.formattingScore ?? 0 },
   ];
 
   return (
@@ -124,20 +124,19 @@ export function ReportDetailPage() {
       <main className="container page-main">
         <div style={{ marginBottom: 16 }}>
           <Link to="/" className="btn btn-secondary btn-sm">
-            <ArrowLeft size={14} /> Back to Dashboard
+            <ArrowLeft size={14} /> Back
           </Link>
         </div>
 
-        {/* Hero Summary */}
         <section className="card report-hero">
-          <ScoreRing score={report.matchScore} size={114} strokeWidth={10} label="ATS Fit" />
+          <ScoreRing score={report.matchScore} size={110} strokeWidth={9} label="Match" />
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <h1 style={{ fontSize: '1.55rem', fontWeight: 800 }}>{report.jobTitle}</h1>
+              <h1 style={{ fontSize: '1.5rem', fontWeight: 800 }}>{report.jobTitle}</h1>
               <span className="pill pill-indigo">{report.companyName}</span>
             </div>
-            <p style={{ color: '#cbd5e1', fontSize: '0.94rem', marginTop: 6 }}>
+            <p style={{ color: '#cbd5e1', fontSize: '0.93rem', marginTop: 6 }}>
               {report.executiveSummary}
             </p>
 
@@ -145,11 +144,14 @@ export function ReportDetailPage() {
               {breakdownItems.map((b) => (
                 <div key={b.label}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
-                    <span style={{ color: '#94a3b8' }}>{b.label}</span>
+                    <span style={{ color: '#98a4b7' }}>{b.label}</span>
                     <strong className="mono">{Math.round(b.value)}%</strong>
                   </div>
                   <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${Math.min(100, Math.round(b.value))}%` }} />
+                    <div
+                      className="bar-fill"
+                      style={{ width: `${Math.min(100, Math.round(b.value))}%` }}
+                    />
                   </div>
                 </div>
               ))}
@@ -164,15 +166,14 @@ export function ReportDetailPage() {
               onClick={handleQuickPdf}
             >
               {downloadingPdf ? <Loader2 size={16} className="spin" /> : <Download size={16} />}
-              {downloadingPdf ? 'Building PDF...' : 'Export ATS PDF'}
+              {downloadingPdf ? 'Building PDF...' : 'Download PDF'}
             </button>
-            <span style={{ fontSize: '0.78rem', color: '#64748b', textAlign: 'center' }}>
-              Source: {report.resumeFileName}
+            <span style={{ fontSize: '0.78rem', color: '#6c798e', textAlign: 'center' }}>
+              File: {report.resumeFileName}
             </span>
           </div>
         </section>
 
-        {/* Tabs */}
         <div className="tabs">
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -190,13 +191,12 @@ export function ReportDetailPage() {
           })}
         </div>
 
-        {/* Tab 1: Overview & Skill Gaps */}
         {activeTab === 'overview' && (
-          <div style={{ display: 'grid', gap: 20 }}>
+          <div style={{ display: 'grid', gap: 18 }}>
             <div className="two-col">
               <div className="card">
                 <h3 className="section-title" style={{ marginBottom: 12 }}>
-                  Matched Skills ({report.matchedSkills?.length || 0})
+                  Skills Found in Your Resume ({report.matchedSkills?.length || 0})
                 </h3>
                 <div className="pill-row">
                   {(report.matchedSkills || []).map((skill, idx) => (
@@ -209,7 +209,7 @@ export function ReportDetailPage() {
 
               <div className="card">
                 <h3 className="section-title" style={{ marginBottom: 12 }}>
-                  Missing ATS Keywords ({report.missingKeywords?.length || 0})
+                  Missing Keywords ({report.missingKeywords?.length || 0})
                 </h3>
                 <div className="pill-row">
                   {(report.missingKeywords || []).map((kw, idx) => (
@@ -223,7 +223,7 @@ export function ReportDetailPage() {
 
             <div className="card">
               <h3 className="section-title" style={{ marginBottom: 14 }}>
-                Skill Gap Analysis & Action Plan
+                What to Improve
               </h3>
               <div style={{ display: 'grid', gap: 12 }}>
                 {(report.skillGaps || []).map((gap, idx) => (
@@ -232,8 +232,8 @@ export function ReportDetailPage() {
                     style={{
                       padding: 14,
                       borderRadius: 10,
-                      background: '#111827',
-                      border: '1px solid rgba(148,163,184,0.14)',
+                      background: '#121720',
+                      border: '1px solid #283141',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'flex-start',
@@ -264,9 +264,9 @@ export function ReportDetailPage() {
             {report.strengths?.length > 0 && (
               <div className="card">
                 <h3 className="section-title" style={{ marginBottom: 10 }}>
-                  Resume Strengths
+                  Strong Points
                 </h3>
-                <ul style={{ paddingLeft: 20, color: '#cbd5e1', fontSize: '0.92rem' }}>
+                <ul style={{ paddingLeft: 20, color: '#cbd5e1', fontSize: '0.91rem' }}>
                   {report.strengths.map((s, idx) => (
                     <li key={idx} style={{ marginBottom: 6 }}>
                       {s}
@@ -278,12 +278,10 @@ export function ReportDetailPage() {
           </div>
         )}
 
-        {/* Tab 2: Topic Probability & Depth */}
         {activeTab === 'blueprint' && (
           <TopicGuidelinesTab report={report} onGuidelinesUpdated={handleGuidelinesUpdated} />
         )}
 
-        {/* Tab 3: Interview Q&A + Mock Practice */}
         {activeTab === 'questions' && (
           <div className="two-col" style={{ alignItems: 'start' }}>
             <div>
@@ -320,7 +318,6 @@ export function ReportDetailPage() {
           </div>
         )}
 
-        {/* Tab 3: 5-Day Prep Roadmap */}
         {activeTab === 'roadmap' && (
           <div className="roadmap-grid">
             {(report.preparationPlan || []).map((dayItem) => (
@@ -328,10 +325,10 @@ export function ReportDetailPage() {
                 <span className="pill pill-indigo" style={{ marginBottom: 10 }}>
                   Day {dayItem.day}
                 </span>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 10 }}>
+                <h3 style={{ fontSize: '1.02rem', fontWeight: 700, marginBottom: 10 }}>
                   {dayItem.focus}
                 </h3>
-                <ul style={{ paddingLeft: 18, color: '#cbd5e1', fontSize: '0.9rem' }}>
+                <ul style={{ paddingLeft: 18, color: '#cbd5e1', fontSize: '0.89rem' }}>
                   {(dayItem.tasks || []).map((task, idx) => (
                     <li key={idx} style={{ marginBottom: 6 }}>
                       {task}
@@ -343,7 +340,6 @@ export function ReportDetailPage() {
           </div>
         )}
 
-        {/* Tab 4: ATS Resume Studio */}
         {activeTab === 'resume' && (
           <ResumeStudioTab report={report} onDraftUpdated={handleDraftUpdated} />
         )}

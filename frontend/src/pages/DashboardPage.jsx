@@ -1,10 +1,10 @@
 import {
   ArrowRight,
+  FileCheck2,
   FileText,
   History,
   Loader2,
   Search,
-  Sparkles,
   Trash2,
   UploadCloud,
 } from 'lucide-react';
@@ -57,11 +57,11 @@ export function DashboardPage() {
     if (!file) return;
     const lower = file.name.toLowerCase();
     if (!lower.endsWith('.pdf') && !lower.endsWith('.txt')) {
-      setFormError('Please select a .pdf or .txt file (up to 5 MB).');
+      setFormError('Please pick a .pdf or .txt file (up to 5 MB).');
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setFormError('File exceeds the 5 MB size limit.');
+      setFormError('File is larger than 5 MB.');
       return;
     }
     setFormError('');
@@ -73,7 +73,7 @@ export function DashboardPage() {
     setFormError('');
 
     if (!resumeFile && resumeText.trim().length < 80) {
-      setFormError('Upload a PDF/TXT resume or paste at least 80 characters of resume text.');
+      setFormError('Upload your resume file or paste at least 80 characters of resume text.');
       return;
     }
 
@@ -112,24 +112,22 @@ export function DashboardPage() {
     <div>
       <Navbar />
       <main className="container page-main">
-        <div style={{ marginBottom: 26 }}>
-          <h1 style={{ fontSize: '1.85rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
-            Resume Checker & Interview Prep Studio
+        <div style={{ marginBottom: 24 }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+            Resume Checker
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.96rem', marginTop: 4 }}>
-            Benchmark your resume against a job description, inspect ATS gaps, and generate a custom prep plan.
+          <p style={{ color: '#98a4b7', fontSize: '0.95rem', marginTop: 4 }}>
+            Compare your resume with a job description to spot missing skills and plan your interview prep.
           </p>
         </div>
 
         <div className="dashboard-grid">
-          {/* Left: New Analysis Form */}
           <section className="card">
             <div className="section-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Sparkles size={18} color="#10b981" />
-                <h2 className="section-title">New Resume Analysis</h2>
+                <FileCheck2 size={18} color="#10b981" />
+                <h2 className="section-title">Check a New Resume</h2>
               </div>
-              <span className="pill pill-indigo">Gemini AI</span>
             </div>
 
             {formError && <div className="alert-error">{formError}</div>}
@@ -137,7 +135,7 @@ export function DashboardPage() {
             <form onSubmit={handleGenerate}>
               <div className="two-col">
                 <div className="field">
-                  <label htmlFor="job-title">Target Job Title *</label>
+                  <label htmlFor="job-title">Job Title *</label>
                   <input
                     id="job-title"
                     className="input"
@@ -149,11 +147,11 @@ export function DashboardPage() {
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor="company-name">Company Name</label>
+                  <label htmlFor="company-name">Company</label>
                   <input
                     id="company-name"
                     className="input"
-                    placeholder="e.g. Razorpay / Startup"
+                    placeholder="e.g. Razorpay"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                   />
@@ -161,7 +159,7 @@ export function DashboardPage() {
               </div>
 
               <div className="field">
-                <label>Resume File (PDF or TXT, max 5 MB)</label>
+                <label>Your Resume (PDF or TXT, max 5 MB)</label>
                 <div
                   className={`dropzone ${isDragging ? 'active' : ''}`}
                   onClick={() => fileInputRef.current?.click()}
@@ -185,7 +183,7 @@ export function DashboardPage() {
                   />
                   {resumeFile ? (
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
-                      <FileText size={20} color="#10b981" />
+                      <FileText size={19} color="#10b981" />
                       <span style={{ fontWeight: 600 }}>{resumeFile.name}</span>
                       <button
                         type="button"
@@ -200,12 +198,12 @@ export function DashboardPage() {
                     </div>
                   ) : (
                     <div>
-                      <UploadCloud size={26} color="#94a3b8" style={{ marginBottom: 6 }} />
-                      <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>
-                        Drop your PDF/TXT resume here or click to browse
+                      <UploadCloud size={24} color="#98a4b7" style={{ marginBottom: 6 }} />
+                      <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                        Drop your PDF/TXT file here, or click to upload
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: 2 }}>
-                        Or paste your resume text below instead
+                      <div style={{ fontSize: '0.79rem', color: '#6c798e', marginTop: 2 }}>
+                        You can also paste the text below instead
                       </div>
                     </div>
                   )}
@@ -218,7 +216,7 @@ export function DashboardPage() {
                   <textarea
                     id="resume-text"
                     className="textarea"
-                    placeholder="Paste your skills, experience, projects, and education..."
+                    placeholder="Paste your experience, skills, projects, and education..."
                     value={resumeText}
                     onChange={(e) => setResumeText(e.target.value)}
                   />
@@ -226,12 +224,12 @@ export function DashboardPage() {
               )}
 
               <div className="field">
-                <label htmlFor="job-desc">Target Job Description *</label>
+                <label htmlFor="job-desc">Job Description *</label>
                 <textarea
                   id="job-desc"
                   className="textarea"
                   style={{ minHeight: 130 }}
-                  placeholder="Paste the full job description (requirements, tech stack, responsibilities)..."
+                  placeholder="Paste the job requirements, tech stack, and responsibilities..."
                   required
                   minLength={40}
                   value={jobDescription}
@@ -240,11 +238,11 @@ export function DashboardPage() {
               </div>
 
               <div className="field">
-                <label htmlFor="self-desc">Focus Notes / Context (Optional)</label>
+                <label htmlFor="self-desc">Extra Notes (Optional)</label>
                 <input
                   id="self-desc"
                   className="input"
-                  placeholder="e.g. 1 year React + Node experience, preparing for system design round"
+                  placeholder="e.g. 1 year React + Node experience, preparing for backend round"
                   value={selfDescription}
                   onChange={(e) => setSelfDescription(e.target.value)}
                 />
@@ -256,23 +254,20 @@ export function DashboardPage() {
                 style={{ width: '100%', padding: '12px 18px' }}
                 disabled={generating}
               >
-                {generating ? <Loader2 size={17} className="spin" /> : <Sparkles size={17} />}
-                {generating
-                  ? 'Analyzing Resume & Generating Interview Plan...'
-                  : 'Run ATS Check & Generate Prep Report'}
+                {generating ? <Loader2 size={17} className="spin" /> : <FileCheck2 size={17} />}
+                {generating ? 'Checking resume & building prep plan...' : 'Check Resume'}
               </button>
             </form>
           </section>
 
-          {/* Right: Saved Reports History */}
           <section className="card">
             <div className="section-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <History size={18} color="#6366f1" />
-                <h2 className="section-title">Saved Reports History</h2>
+                <History size={18} color="#5b7cfa" />
+                <h2 className="section-title">Past Checks</h2>
               </div>
-              <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
-                {reports.length} {reports.length === 1 ? 'report' : 'reports'}
+              <span style={{ fontSize: '0.82rem', color: '#98a4b7' }}>
+                {reports.length} {reports.length === 1 ? 'saved' : 'saved'}
               </span>
             </div>
 
@@ -280,13 +275,13 @@ export function DashboardPage() {
               <div style={{ position: 'relative' }}>
                 <Search
                   size={16}
-                  color="#64748b"
+                  color="#6c798e"
                   style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
                 />
                 <input
                   className="input"
                   style={{ paddingLeft: 36 }}
-                  placeholder="Filter by job title or company..."
+                  placeholder="Search by role or company..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -294,26 +289,26 @@ export function DashboardPage() {
             </div>
 
             {loadingReports ? (
-              <div style={{ padding: 32, textAlign: 'center', color: '#94a3b8' }}>
+              <div style={{ padding: 32, textAlign: 'center', color: '#98a4b7' }}>
                 <Loader2 size={20} className="spin" style={{ marginBottom: 8 }} />
-                <div>Loading saved reports...</div>
+                <div>Loading your past checks...</div>
               </div>
             ) : reports.length === 0 ? (
               <div
                 style={{
                   padding: '36px 20px',
                   textAlign: 'center',
-                  border: '1px dashed rgba(148,163,184,0.2)',
-                  borderRadius: 12,
-                  color: '#94a3b8',
+                  border: '1px dashed #283141',
+                  borderRadius: 10,
+                  color: '#98a4b7',
                 }}
               >
-                <FileText size={28} style={{ marginBottom: 8, opacity: 0.7 }} />
-                <div style={{ fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}>
-                  No reports yet
+                <FileText size={26} style={{ marginBottom: 8, opacity: 0.7 }} />
+                <div style={{ fontWeight: 600, color: '#eef2f6', marginBottom: 4 }}>
+                  No checks saved yet
                 </div>
-                <div style={{ fontSize: '0.86rem' }}>
-                  Submit your first resume & job description on the left to generate an ATS report.
+                <div style={{ fontSize: '0.85rem' }}>
+                  Run your first resume check on the left and it will show up here.
                 </div>
               </div>
             ) : (
@@ -321,10 +316,10 @@ export function DashboardPage() {
                 {reports.map((rep) => (
                   <div key={rep._id} className="history-card">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
-                      <ScoreRing score={rep.matchScore} size={64} strokeWidth={6} label="" />
+                      <ScoreRing score={rep.matchScore} size={62} strokeWidth={6} label="" />
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{rep.jobTitle}</div>
-                        <div style={{ fontSize: '0.83rem', color: '#94a3b8' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{rep.jobTitle}</div>
+                        <div style={{ fontSize: '0.82rem', color: '#98a4b7' }}>
                           {rep.companyName} • {new Date(rep.createdAt).toLocaleDateString()}
                         </div>
                         <div className="pill-row" style={{ marginTop: 6 }}>
@@ -332,7 +327,7 @@ export function DashboardPage() {
                             {rep.matchedSkills?.length || 0} matched
                           </span>
                           <span className="pill pill-amber">
-                            {rep.skillGaps?.length || 0} gaps
+                            {rep.skillGaps?.length || 0} to improve
                           </span>
                         </div>
                       </div>
@@ -340,12 +335,12 @@ export function DashboardPage() {
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
                       <Link to={`/reports/${rep._id}`} className="btn btn-secondary btn-sm">
-                        Open <ArrowRight size={14} />
+                        View <ArrowRight size={14} />
                       </Link>
                       <button
                         type="button"
                         className="btn btn-danger-ghost"
-                        title="Delete report"
+                        title="Delete check"
                         onClick={() => handleDelete(rep._id)}
                       >
                         <Trash2 size={14} />

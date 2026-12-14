@@ -204,8 +204,8 @@ export async function generateResumeAnalysis({
   companyName,
 }) {
   const prompt = `
-You are a senior technical recruiter, ATS expert, and Staff Software Engineer conducting a realistic evaluation.
-Analyze the candidate's resume against the target job description. Be honest, specific, and practical.
+You are a helpful senior engineer reviewing a developer's resume against a job description.
+Write in plain, natural, everyday English — direct and practical, without corporate buzzwords or stiff AI phrasing.
 
 Target Role: ${jobTitle}
 Target Company: ${companyName || 'Not specified'}
@@ -279,6 +279,7 @@ Constraints:
   - questionSharePercent values across topics should roughly total ~100.
 - Provide 3 to 6 skillGaps ordered by severity.
 - Do not invent candidate experience that is not in the resume.
+- Keep all explanations short, direct, and easy to understand.
 `;
 
   return generateValidatedJson({ prompt, schema: analysisOutputSchema });
@@ -292,8 +293,8 @@ export async function evaluateMockAnswer({
   jobTitle,
 }) {
   const prompt = `
-You are a senior hiring manager interviewing a candidate for the role: ${jobTitle}.
-Evaluate the candidate's written response fairly and constructively.
+You are a hiring manager interviewing a candidate for: ${jobTitle}.
+Review their answer in plain, constructive, everyday English (like giving real feedback after a mock interview).
 
 Question: ${question}
 Interviewer Intention: ${intention}

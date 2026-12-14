@@ -1,12 +1,12 @@
-export function ScoreRing({ score = 0, size = 104, strokeWidth = 9, label = 'ATS Fit' }) {
+export function ScoreRing({ score = 0, size = 104, strokeWidth = 9, label = 'Match' }) {
   const clamped = Math.max(0, Math.min(100, Math.round(score)));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (clamped / 100) * circumference;
 
-  let color = '#f43f5e';
+  let color = '#ef4444';
   if (clamped >= 75) color = '#10b981';
-  else if (clamped >= 50) color = '#f59e0b';
+  else if (clamped >= 50) color = '#eab308';
 
   return (
     <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
@@ -43,7 +43,7 @@ export function ScoreRing({ score = 0, size = 104, strokeWidth = 9, label = 'ATS
       >
         <span style={{ fontSize: size * 0.25, fontWeight: 800, color }}>{clamped}%</span>
         {label && (
-          <span style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600 }}>{label}</span>
+          <span style={{ fontSize: '0.68rem', color: '#98a4b7', fontWeight: 600 }}>{label}</span>
         )}
       </div>
     </div>

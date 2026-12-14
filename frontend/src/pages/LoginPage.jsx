@@ -1,4 +1,4 @@
-import { FileCheck2, Loader2, ShieldCheck, Sparkles, Target } from 'lucide-react';
+import { Compass, FileCheck2, FileDown, Loader2, Target } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
@@ -33,63 +33,63 @@ export function LoginPage() {
         <div>
           <div className="brand">
             <span className="brand-icon">
-              <Sparkles size={18} />
+              <FileCheck2 size={18} />
             </span>
-            <span>ResumePulse AI</span>
+            <span>ResumePulse</span>
           </div>
-          <h1>Beat ATS filters. Master your next technical interview.</h1>
-          <p style={{ color: '#94a3b8', fontSize: '1.02rem', maxWidth: 480 }}>
-            Upload your resume and target job description to uncover skill gaps, practice AI-graded
-            mock answers, and export a tailored ATS-ready PDF.
+          <h1>Check your resume against any job description.</h1>
+          <p style={{ color: '#98a4b7', fontSize: '1rem', maxWidth: 460 }}>
+            Upload your resume and paste a job post to see what matches, which keywords are
+            missing, and what interviewers are most likely to ask you.
           </p>
 
           <div className="auth-features">
             <div className="auth-feature-item">
-              <Target size={20} color="#10b981" style={{ flexShrink: 0, marginTop: 2 }} />
+              <Target size={19} color="#10b981" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                <strong>ATS Match & Skill Gap Breakdown</strong>
-                <p style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
-                  4-dimension match scoring with severity-ranked skill gaps and missing keywords.
+                <strong>Clear Match Score & Missing Skills</strong>
+                <p style={{ fontSize: '0.85rem', color: '#98a4b7' }}>
+                  Spot gaps between your resume and the job post before you apply.
                 </p>
               </div>
             </div>
             <div className="auth-feature-item">
-              <FileCheck2 size={20} color="#6366f1" style={{ flexShrink: 0, marginTop: 2 }} />
+              <Compass size={19} color="#5b7cfa" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                <strong>Mock Answer Evaluator & ATS PDF Studio</strong>
-                <p style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
-                  Get instant AI feedback on your interview answers and compile tailored PDFs via Puppeteer.
+                <strong>Topic Guide & Practice Answers</strong>
+                <p style={{ fontSize: '0.85rem', color: '#98a4b7' }}>
+                  Know which topics will be asked in detail vs. basics, and test your answers.
                 </p>
               </div>
             </div>
             <div className="auth-feature-item">
-              <ShieldCheck size={20} color="#f59e0b" style={{ flexShrink: 0, marginTop: 2 }} />
+              <FileDown size={19} color="#eab308" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                <strong>Production-Hardened Security</strong>
-                <p style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
-                  HttpOnly JWT cookies, MongoDB token blacklisting, Zod validation, and rate limiting.
+                <strong>Clean PDF Resume Builder</strong>
+                <p style={{ fontSize: '0.85rem', color: '#98a4b7' }}>
+                  Edit a role-specific draft of your resume and export a clean single-column PDF.
                 </p>
               </div>
             </div>
           </div>
         </div>
-        <p style={{ fontSize: '0.82rem', color: '#64748b' }}>
-          Built with React, Node.js, Express, MongoDB, Google Gemini & Puppeteer
+        <p style={{ fontSize: '0.82rem', color: '#6c798e' }}>
+          Built with React, Node.js, Express, MongoDB & Puppeteer
         </p>
       </section>
 
       <section className="auth-form-panel">
         <div className="card auth-card">
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: 6 }}>Welcome back</h2>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: 22 }}>
-            Sign in to access your saved resume analyses and interview workspace.
+          <h2 style={{ fontSize: '1.45rem', fontWeight: 700, marginBottom: 6 }}>Sign in</h2>
+          <p style={{ color: '#98a4b7', fontSize: '0.89rem', marginBottom: 22 }}>
+            Open your saved resume checks and interview practice notes.
           </p>
 
           {error && <div className="alert-error">{error}</div>}
 
           <form onSubmit={handleSubmit}>
             <div className="field">
-              <label htmlFor="login-email">Email Address</label>
+              <label htmlFor="login-email">Email</label>
               <input
                 id="login-email"
                 type="email"
@@ -114,16 +114,21 @@ export function LoginPage() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={submitting}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              disabled={submitting}
+            >
               {submitting ? <Loader2 size={16} className="spin" /> : null}
-              {submitting ? 'Signing in...' : 'Sign In'}
+              {submitting ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 
-          <p style={{ marginTop: 18, textAlign: 'center', fontSize: '0.88rem', color: '#94a3b8' }}>
-            New to ResumePulse AI?{' '}
+          <p style={{ marginTop: 18, textAlign: 'center', fontSize: '0.87rem', color: '#98a4b7' }}>
+            Don&apos;t have an account?{' '}
             <Link to="/register" style={{ color: '#10b981', fontWeight: 600 }}>
-              Create an account
+              Create one
             </Link>
           </p>
         </div>

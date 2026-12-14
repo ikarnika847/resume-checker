@@ -1,4 +1,4 @@
-import { Loader2, Sparkles } from 'lucide-react';
+import { FileCheck2, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
@@ -38,26 +38,26 @@ export function RegisterPage() {
         <div>
           <div className="brand">
             <span className="brand-icon">
-              <Sparkles size={18} />
+              <FileCheck2 size={18} />
             </span>
-            <span>ResumePulse AI</span>
+            <span>ResumePulse</span>
           </div>
-          <h1>Turn your resume into an interview-winning narrative.</h1>
-          <p style={{ color: '#94a3b8', fontSize: '1.02rem', maxWidth: 480 }}>
-            Create your free workspace to analyze resumes against real job descriptions, detect
-            missing skills, and prepare with role-specific AI mock evaluations.
+          <h1>Prep smarter for every role you apply to.</h1>
+          <p style={{ color: '#98a4b7', fontSize: '1rem', maxWidth: 460 }}>
+            Keep all your resume checks, skill gaps, study plans, and mock interview answers in one
+            workspace.
           </p>
         </div>
-        <p style={{ fontSize: '0.82rem', color: '#64748b' }}>
-          Secure JWT + Token Blacklisting • Powered by Google Gemini
+        <p style={{ fontSize: '0.82rem', color: '#6c798e' }}>
+          Cookie-based JWT sessions • Built for job seekers & developers
         </p>
       </section>
 
       <section className="auth-form-panel">
         <div className="card auth-card">
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: 6 }}>Create account</h2>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: 20 }}>
-            Set up your target role so analyses are calibrated to your experience.
+          <h2 style={{ fontSize: '1.45rem', fontWeight: 700, marginBottom: 6 }}>Create your account</h2>
+          <p style={{ color: '#98a4b7', fontSize: '0.89rem', marginBottom: 20 }}>
+            Add your target role so feedback matches your experience level.
           </p>
 
           {error && <div className="alert-error">{error}</div>}
@@ -68,7 +68,7 @@ export function RegisterPage() {
               <input
                 id="reg-name"
                 className="input"
-                placeholder="Aarav Sharma"
+                placeholder="e.g. Rohan Verma"
                 required
                 minLength={2}
                 value={form.name}
@@ -77,7 +77,7 @@ export function RegisterPage() {
             </div>
 
             <div className="field">
-              <label htmlFor="reg-email">Email Address</label>
+              <label htmlFor="reg-email">Email</label>
               <input
                 id="reg-email"
                 type="email"
@@ -95,7 +95,7 @@ export function RegisterPage() {
                 <input
                   id="reg-role"
                   className="input"
-                  placeholder="Backend Engineer"
+                  placeholder="Backend Developer"
                   value={form.targetRole}
                   onChange={(e) => setForm({ ...form, targetRole: e.target.value })}
                 />
@@ -130,13 +130,18 @@ export function RegisterPage() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={submitting}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              disabled={submitting}
+            >
               {submitting ? <Loader2 size={16} className="spin" /> : null}
-              {submitting ? 'Creating Account...' : 'Create Account'}
+              {submitting ? 'Creating account...' : 'Create account'}
             </button>
           </form>
 
-          <p style={{ marginTop: 18, textAlign: 'center', fontSize: '0.88rem', color: '#94a3b8' }}>
+          <p style={{ marginTop: 18, textAlign: 'center', fontSize: '0.87rem', color: '#98a4b7' }}>
             Already have an account?{' '}
             <Link to="/login" style={{ color: '#10b981', fontWeight: 600 }}>
               Sign in

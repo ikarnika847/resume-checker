@@ -1,4 +1,4 @@
-import { Download, Loader2, RefreshCw, Save, Sparkles } from 'lucide-react';
+import { Download, FileText, Loader2, RefreshCw, Save } from 'lucide-react';
 import { useState } from 'react';
 import { analysisService } from '../services/analysis.service.js';
 import { getApiErrorMessage } from '../services/api.js';
@@ -19,7 +19,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
       const tailored = await analysisService.generateTailoredDraft(report._id, regenerate);
       setDraft(tailored);
       onDraftUpdated(tailored);
-      setMessage('ATS-optimized resume draft generated. Review or edit before exporting PDF.');
+      setMessage('Draft ready. Review or edit anything below before downloading your PDF.');
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
@@ -37,7 +37,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
       const updated = await analysisService.updateTailoredResumeData(report._id, draft);
       setDraft(updated);
       onDraftUpdated(updated);
-      setMessage('Edits saved! Your next PDF download will use this updated version.');
+      setMessage('Changes saved. Your next PDF download will include these edits.');
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
@@ -59,14 +59,15 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
 
   if (!draft) {
     return (
-      <div className="card" style={{ textAlign: 'center', padding: '44px 24px' }}>
-        <Sparkles size={34} color="#10b981" style={{ marginBottom: 12 }} />
-        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: 8 }}>
-          ATS Resume Studio
+      <div className="card" style={{ textAlign: 'center', padding: '42px 24px' }}>
+        <FileText size={32} color="#10b981" style={{ marginBottom: 12 }} />
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 8 }}>
+          Tailored Resume Builder
         </h3>
-        <p style={{ color: '#94a3b8', maxWidth: 520, margin: '0 auto 20px', fontSize: '0.93rem' }}>
-          Let Gemini AI restructure your resume for <strong>{report.jobTitle}</strong>, weave in
-          missing ATS keywords truthfully, and render a clean single-column PDF via Puppeteer.
+        <p style={{ color: '#98a4b7', maxWidth: 500, margin: '0 auto 20px', fontSize: '0.92rem' }}>
+          Create a clean, single-column version of your resume for{' '}
+          <strong>{report.jobTitle}</strong> with relevant keywords woven in, then export it as a
+          PDF.
         </p>
         {error && <div className="alert-error">{error}</div>}
         <button
@@ -75,8 +76,8 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
           disabled={generating}
           onClick={() => handleGenerateDraft(false)}
         >
-          {generating ? <Loader2 size={16} className="spin" /> : <Sparkles size={16} />}
-          {generating ? 'Generating ATS Draft...' : 'Generate Tailored ATS Resume'}
+          {generating ? <Loader2 size={16} className="spin" /> : <FileText size={16} />}
+          {generating ? 'Drafting resume...' : 'Draft Tailored Resume'}
         </button>
       </div>
     );
@@ -86,9 +87,9 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
     <div className="card">
       <div className="section-header" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h3 className="section-title">Tailored ATS Resume Editor</h3>
-          <p style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
-            Fine-tune your AI-tailored content, save changes, and export a recruiter-ready PDF.
+          <h3 className="section-title">Edit Resume Before Exporting</h3>
+          <p style={{ fontSize: '0.85rem', color: '#98a4b7' }}>
+            Tweak any details below, save your changes, and download the PDF.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -99,7 +100,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
             onClick={() => handleGenerateDraft(true)}
           >
             {generating ? <Loader2 size={14} className="spin" /> : <RefreshCw size={14} />}
-            Regenerate
+            Rebuild Draft
           </button>
           <button
             type="button"
@@ -108,7 +109,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
             onClick={handleDownloadPdf}
           >
             {downloading ? <Loader2 size={14} className="spin" /> : <Download size={14} />}
-            {downloading ? 'Compiling PDF...' : 'Download ATS PDF'}
+            {downloading ? 'Building PDF...' : 'Download PDF'}
           </button>
         </div>
       </div>
@@ -127,7 +128,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
             />
           </div>
           <div className="field">
-            <label>Target Headline</label>
+            <label>Headline</label>
             <input
               className="input"
               value={draft.headline || ''}
@@ -156,7 +157,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
         </div>
 
         <div className="field">
-          <label>Professional Summary</label>
+          <label>Summary</label>
           <textarea
             className="textarea"
             value={draft.summary || ''}
@@ -183,15 +184,15 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
 
         {(draft.experience || []).length > 0 && (
           <div style={{ marginBottom: 16 }}>
-            <h4 style={{ fontSize: '0.92rem', fontWeight: 700, marginBottom: 10, color: '#cbd5e1' }}>
-              Tailored Experience Preview ({draft.experience.length})
+            <h4 style={{ fontSize: '0.9rem', fontWeight: 700, marginBottom: 10, color: '#cbd5e1' }}>
+              Experience ({draft.experience.length})
             </h4>
             {draft.experience.map((exp, idx) => (
               <div
                 key={idx}
                 style={{
-                  background: '#111827',
-                  border: '1px solid rgba(148,163,184,0.14)',
+                  background: '#121720',
+                  border: '1px solid #283141',
                   borderRadius: 10,
                   padding: 12,
                   marginBottom: 10,
@@ -201,7 +202,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
                   <strong>
                     {exp.role} — {exp.company}
                   </strong>
-                  <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>{exp.duration}</span>
+                  <span style={{ fontSize: '0.81rem', color: '#98a4b7' }}>{exp.duration}</span>
                 </div>
                 <textarea
                   className="textarea"
@@ -223,15 +224,15 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
 
         {(draft.projects || []).length > 0 && (
           <div style={{ marginBottom: 16 }}>
-            <h4 style={{ fontSize: '0.92rem', fontWeight: 700, marginBottom: 10, color: '#cbd5e1' }}>
-              Tailored Projects Preview ({draft.projects.length})
+            <h4 style={{ fontSize: '0.9rem', fontWeight: 700, marginBottom: 10, color: '#cbd5e1' }}>
+              Projects ({draft.projects.length})
             </h4>
             {draft.projects.map((proj, idx) => (
               <div
                 key={idx}
                 style={{
-                  background: '#111827',
-                  border: '1px solid rgba(148,163,184,0.14)',
+                  background: '#121720',
+                  border: '1px solid #283141',
                   borderRadius: 10,
                   padding: 12,
                   marginBottom: 10,
@@ -239,7 +240,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                   <strong>{proj.name}</strong>
-                  <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>{proj.techStack}</span>
+                  <span style={{ fontSize: '0.81rem', color: '#98a4b7' }}>{proj.techStack}</span>
                 </div>
                 <textarea
                   className="textarea"
@@ -261,7 +262,7 @@ export function ResumeStudioTab({ report, onDraftUpdated }) {
 
         <button type="submit" className="btn btn-secondary" disabled={saving}>
           {saving ? <Loader2 size={15} className="spin" /> : <Save size={15} />}
-          {saving ? 'Saving Draft...' : 'Save Edits'}
+          {saving ? 'Saving...' : 'Save Changes'}
         </button>
       </form>
     </div>

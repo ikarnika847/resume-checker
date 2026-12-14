@@ -1,28 +1,28 @@
-import { Compass, Flame, Layers, Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { Compass, Flame, Layers, Loader2, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { analysisService } from '../services/analysis.service.js';
 import { getApiErrorMessage } from '../services/api.js';
 
 const PROBABILITY_META = {
-  high: { label: 'High Probability', pillClass: 'pill-rose', rank: 0 },
-  medium: { label: 'Medium Probability', pillClass: 'pill-amber', rank: 1 },
-  low: { label: 'Low Probability', pillClass: 'pill-green', rank: 2 },
+  high: { label: 'Very Likely', pillClass: 'pill-rose', rank: 0 },
+  medium: { label: 'Possible', pillClass: 'pill-amber', rank: 1 },
+  low: { label: 'Less Likely', pillClass: 'pill-green', rank: 2 },
 };
 
 const DEPTH_META = {
   'deep-dive': {
-    label: 'Deep-Dive Grilling',
-    hint: 'Expect code-level, edge-case & architecture questions',
+    label: 'In-Depth',
+    hint: 'Expect code-level follow-ups, edge cases, and trade-offs',
     pillClass: 'pill-indigo',
   },
   practical: {
-    label: 'Practical / Hands-On',
-    hint: 'Expect implementation patterns & problem solving',
+    label: 'Hands-On',
+    hint: 'Expect practical coding and common patterns',
     pillClass: 'pill-amber',
   },
   'high-level': {
-    label: 'High-Level Conceptual',
-    hint: 'Expect overview / "how does it fit" questions only',
+    label: 'Basics Only',
+    hint: 'Expect conceptual overview questions rather than deep internals',
     pillClass: 'pill-green',
   },
 };
@@ -53,15 +53,15 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
 
   if (guidelines.length === 0) {
     return (
-      <div className="card" style={{ textAlign: 'center', padding: '44px 24px' }}>
-        <Compass size={34} color="#6366f1" style={{ marginBottom: 12 }} />
-        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: 8 }}>
-          Interview Topic Probability & Depth Blueprint
+      <div className="card" style={{ textAlign: 'center', padding: '42px 24px' }}>
+        <Compass size={32} color="#5b7cfa" style={{ marginBottom: 12 }} />
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 8 }}>
+          What They&apos;ll Likely Ask
         </h3>
-        <p style={{ color: '#94a3b8', maxWidth: 540, margin: '0 auto 20px', fontSize: '0.93rem' }}>
-          Analyze your resume alongside this job description to see which topics are most likely to
-          be asked, and whether interviewers will probe <strong>deep-dive internals</strong> or keep
-          it <strong>high-level</strong>.
+        <p style={{ color: '#98a4b7', maxWidth: 520, margin: '0 auto 20px', fontSize: '0.92rem' }}>
+          Compare your resume skills against this job post to see which topics are most likely to
+          come up, and whether the interviewer will go <strong>in-depth</strong> or stick to{' '}
+          <strong>basics</strong>.
         </p>
         {error && <div className="alert-error">{error}</div>}
         <button
@@ -70,8 +70,8 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
           disabled={loading}
           onClick={() => handleGenerate(false)}
         >
-          {loading ? <Loader2 size={16} className="spin" /> : <Sparkles size={16} />}
-          {loading ? 'Generating Topic Blueprint...' : 'Generate Topic Probability Blueprint'}
+          {loading ? <Loader2 size={16} className="spin" /> : <Compass size={16} />}
+          {loading ? 'Building topic guide...' : 'Build Topic Guide'}
         </button>
       </div>
     );
@@ -82,10 +82,9 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
       <div className="card">
         <div className="section-header" style={{ flexWrap: 'wrap', marginBottom: 12 }}>
           <div>
-            <h3 className="section-title">Interview Topic Blueprint (Resume × JD Weighted)</h3>
-            <p style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: 2 }}>
-              Prioritize high-probability deep-dive topics first, and keep missing/nice-to-have skills
-              at a clean conceptual level.
+            <h3 className="section-title">Likely Interview Topics</h3>
+            <p style={{ fontSize: '0.85rem', color: '#98a4b7', marginTop: 2 }}>
+              Spend most of your prep time on the high-probability, in-depth topics at the top.
             </p>
           </div>
           <button
@@ -95,7 +94,7 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
             onClick={() => handleGenerate(true)}
           >
             {loading ? <Loader2 size={14} className="spin" /> : <RefreshCw size={14} />}
-            {loading ? 'Refreshing...' : 'Refresh Blueprint'}
+            {loading ? 'Updating...' : 'Refresh Guide'}
           </button>
         </div>
 
@@ -103,13 +102,13 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
 
         <div className="pill-row">
           <span className="pill pill-indigo">
-            <Layers size={13} /> Deep-Dive = Resume + JD Strong Overlap
+            <Layers size={13} /> In-Depth = On your resume &amp; in the job post
           </span>
           <span className="pill pill-amber">
-            <Flame size={13} /> Practical = Core Implementation
+            <Flame size={13} /> Hands-On = Core coding &amp; practical skills
           </span>
           <span className="pill pill-green">
-            <Compass size={13} /> High-Level = JD Gap / Conceptual Overview
+            <Compass size={13} /> Basics Only = In job post, light on your resume
           </span>
         </div>
       </div>
@@ -133,14 +132,14 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
                 }}
               >
                 <div>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{item.topic}</h4>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>{depth.hint}</span>
+                  <h4 style={{ fontSize: '1.02rem', fontWeight: 700 }}>{item.topic}</h4>
+                  <span style={{ fontSize: '0.8rem', color: '#98a4b7' }}>{depth.hint}</span>
                 </div>
 
                 <div className="pill-row">
                   <span className={`pill ${prob.pillClass}`}>{prob.label}</span>
                   <span className={`pill ${depth.pillClass}`}>{depth.label}</span>
-                  {share > 0 && <span className="pill pill-indigo mono">~{share}% weight</span>}
+                  {share > 0 && <span className="pill pill-indigo mono">~{share}% of round</span>}
                 </div>
               </div>
 
@@ -150,7 +149,7 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
                 </div>
               )}
 
-              <p style={{ fontSize: '0.9rem', color: '#cbd5e1', marginBottom: 12 }}>
+              <p style={{ fontSize: '0.89rem', color: '#cbd5e1', marginBottom: 12 }}>
                 {item.reason}
               </p>
 
@@ -158,15 +157,15 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
                 <div>
                   <div
                     style={{
-                      fontSize: '0.78rem',
+                      fontSize: '0.76rem',
                       fontWeight: 700,
-                      color: '#94a3b8',
+                      color: '#98a4b7',
                       marginBottom: 6,
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
                     }}
                   >
-                    Focus Subtopics
+                    Topics to revise
                   </div>
                   <div className="pill-row">
                     {item.focusSubtopics.map((sub, sIdx) => (
@@ -174,9 +173,9 @@ export function TopicGuidelinesTab({ report, onGuidelinesUpdated }) {
                         key={sIdx}
                         className="pill"
                         style={{
-                          background: '#111827',
-                          border: '1px solid rgba(148,163,184,0.2)',
-                          color: '#e2e8f0',
+                          background: '#121720',
+                          border: '1px solid #283141',
+                          color: '#eef2f6',
                         }}
                       >
                         {sub}
